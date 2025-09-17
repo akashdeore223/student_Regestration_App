@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student Registration App</title>
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+<!-- Student Registration Form -->
+<div class="section-card">
+  <h2>Student Registration Form</h2>
+  <form (ngSubmit)="addStudent()" #studentForm="ngForm">
+    <label>Name</label>
+    <input type="text" [(ngModel)]="student.name" name="name" required />
+
+    <label>Age</label>
+    <input type="number" [(ngModel)]="student.age" name="age" required />
+
+    <label>Email</label>
+    <input type="email" [(ngModel)]="student.email" name="email" required />
+
+    <label>Course</label>
+    <input type="text" [(ngModel)]="student.course" name="course" required />
+    <label>Grade</label>
+    <input type="number" [(ngModel)]="student.grade" name="grade" required />
+
+    <button type="submit" class="btn-primary" [disabled]="studentForm.invalid">Register</button>
+    <button type="button" class="btn-secondary" (click)="resetForm()">Reset</button>
+  </form>
+</div>
+
+<!-- Registered Students Section -->
+<div class="section-card table-section">
+  <h3>Registered Students</h3>
+  <div *ngIf="students.length > 0; else noStudent">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Email</th>
+          <th>Course</th>
+          <th>Grade</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of students; let i = index">
+          <td>{{ s.name }}</td>
+          <td>{{ s.age }}</td>
+          <td>{{ s.email }}</td>
+          <td>{{ s.course }}</td>
+          <td [ngClass]="getGradeCss(s.grade)">{{s.grade}}</td>
+          <td><button class="btn-danger" (click)="deleteStudent(i)">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noStudent>
+    <p style="text-align: center; color: #777;">No students registered yet</p>
+  </ng-template>
+</div>
+
+</body>
+</html>

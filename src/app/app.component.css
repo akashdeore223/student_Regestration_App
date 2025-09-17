@@ -1,0 +1,164 @@
+/* Ensure Angular app stays above bubbles */
+app-root {
+  position: relative;
+  z-index: 2;
+}
+
+/* Body background */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(to right, #141e30, #243b55);
+  overflow-x: hidden;
+}
+
+/* ===== Bubbles ===== */
+.bubbles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;             /* Behind app-root */
+  pointer-events: none;   /* Don't block clicks */
+  overflow: hidden;
+}
+
+.bubbles span {
+  position: absolute;
+  bottom: -150px;
+  border-radius: 50%;
+  opacity: 0.7;
+  filter: blur(20px);
+  animation: rise linear infinite;
+}
+
+/* Different bubbles with sizes/colors/speeds */
+.bubbles span:nth-child(1) { left: 10%; width: 120px; height: 120px; background: #ff6ec7; animation-duration: 30s; }
+.bubbles span:nth-child(2) { left: 25%; width: 90px;  height: 90px;  background: #00e5ff; animation-duration: 22s; }
+.bubbles span:nth-child(3) { left: 40%; width: 150px; height: 150px; background: #7c4dff; animation-duration: 35s; }
+.bubbles span:nth-child(4) { left: 55%; width: 60px;  height: 60px;  background: #ff9100; animation-duration: 18s; }
+.bubbles span:nth-child(5) { left: 70%; width: 130px; height: 130px; background: #00e676; animation-duration: 28s; }
+.bubbles span:nth-child(6) { left: 80%; width: 100px; height: 100px; background: #ff1744; animation-duration: 26s; }
+.bubbles span:nth-child(7) { left: 90%; width: 70px;  height: 70px;  background: #29b6f6; animation-duration: 20s; }
+.bubbles span:nth-child(8) { left: 15%; width: 110px; height: 110px; background: #ffd600; animation-duration: 32s; }
+.bubbles span:nth-child(9) { left: 45%; width: 80px;  height: 80px;  background: #d500f9; animation-duration: 25s; }
+.bubbles span:nth-child(10){ left: 60%; width: 140px; height: 140px; background: #69f0ae; animation-duration: 34s; }
+
+@keyframes rise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  50%  { opacity: 0.6; }
+  100% { transform: translateY(-120vh) scale(1.3); opacity: 0; }
+}
+
+/* ===== Your Form & Table Styling ===== */
+.section-card {
+  width: 90%;
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+  z-index: 3;
+}
+
+.section-card h2, .section-card h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #243b55;
+}
+
+form label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #333;
+}
+
+form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+form input:focus {
+  border-color: #7c4dff;
+  box-shadow: 0 0 10px rgba(124,77,255,0.4);
+  transform: scale(1.02);
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-right: 10px;
+}
+
+.btn-primary { background: #7c4dff; color: white; }
+.btn-primary:hover { background: #5e35b1; transform: scale(1.05); }
+
+.btn-secondary { background: #ff9100; color: white; }
+.btn-secondary:hover { background: #e65100; transform: scale(1.05); }
+
+.btn-danger { background: #ff1744; color: white; }
+.btn-danger:hover { background: #c51162; transform: scale(1.05); }
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+table thead {
+  background: #243b55;
+  color: white;
+}
+
+table th, table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+table tr:hover {
+  background: rgba(124, 77, 255, 0.08);
+}
+
+/* grade */
+
+/* grade color classes (single definitions) */
+.bg-red {
+  background-color: #f00400;
+  color: rgb(255, 255, 255);
+
+}
+
+.bg-yellow {
+  background-color: #ffe600;
+  color: #fffdfd;
+;
+}
+
+.bg-blue {
+  background-color: #0080ff;
+  color: rgb(255, 248, 248);
+
+}
+
+.bg-green {
+  background-color: #62ff00;
+  color: white;
+}
